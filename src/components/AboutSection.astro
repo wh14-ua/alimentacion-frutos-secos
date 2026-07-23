@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '../data/images';
+import { business, addressLine, telUrl, whatsappUrl, hasOpeningHours } from '../data/business';
+import Icon from './Icon.astro';
+
+const photo = photos.pasilloTienda;
+---
+
+<section id="la-tienda" class="scroll-mt-24 bg-cream-100 py-16 sm:py-20">
+  <div class="container-page">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+      <div class="reveal">
+        <div class="overflow-hidden rounded-2xl border border-cream-300 shadow-[var(--shadow-soft)]">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={900}
+            widths={[420, 640, 900]}
+            sizes="(min-width: 1024px) 28rem, 92vw"
+            quality={74}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+            style={`aspect-ratio: 3 / 4; object-position: ${photo.position}`}
+          />
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow">
+          <Icon name="store" size={16} />
+          La tienda
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold sm:text-4xl">
+          Tu tienda de confianza en Alicante
+        </h2>
+
+        <p class="mt-4 text-lg leading-relaxed text-ink-500">
+          Somos una tienda de proximidad con una amplia selección de productos para el día a
+          día. Puedes pasar a por una bebida fría, encontrar tus snacks favoritos, comprar
+          alimentación básica o resolver una necesidad de última hora sin desplazarte lejos.
+        </p>
+        <p class="mt-4 text-lg leading-relaxed text-ink-500">
+          Trabajamos para ofrecer variedad, comodidad y una atención cercana.
+        </p>
+
+        <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="card p-4">
+            <dt class="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-ink-500">
+              <Icon name="pin" size={16} class="text-brand-600" />
+              Dirección
+            </dt>
+            <dd class="mt-1.5 text-[0.98rem] font-semibold text-ink-900">{addressLine}</dd>
+          </div>
+
+          <div class="card p-4">
+            <dt class="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-ink-500">
+              <Icon name="clock" size={16} class="text-brand-600" />
+              Horario
+            </dt>
+            <dd class="mt-1.5 text-[0.98rem] font-semibold text-ink-900">
+              {
+                hasOpeningHours ? (
+                  <ul class="space-y-0.5">
+                    {business.openingHours.map((entry) => (
+                      <li class="flex flex-wrap justify-between gap-x-3">
+                        <span>{entry.label}</span>
+                        <span class="font-normal text-ink-500">{entry.value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  business.openingHoursFallback
+                )
+              }
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href={telUrl} class="btn btn-primary">
+            <Icon name="phone" size={20} />
+            <span>Llamar al {business.phone.display}</span>
+          </a>
+          <a href={whatsappUrl} target="_blank" rel="noopener" class="btn btn-secondary">
+            <Icon name="whatsapp" size={20} class="text-[#1d7f4c]" />
+            <span>Escribir por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Benefits from '../components/Benefits.astro';
+import CategoryGrid from '../components/CategoryGrid.astro';
+import VarietySection from '../components/VarietySection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import Gallery from '../components/Gallery.astro';
+import LocationSection from '../components/LocationSection.astro';
+import ContactActions from '../components/ContactActions.astro';
+import FinalCta from '../components/FinalCta.astro';
+
+const title = 'Frutos Secos, Alimentación y Bazar en Alicante';
+const description =
+  'Snacks, bebidas frías, golosinas, alimentación, helados y artículos de bazar en Alicante. Consulta cómo llegar o contacta con nosotros.';
+---
+
+<BaseLayout title={title} description={description} includeLocalBusiness>
+  <Hero />
+  <Benefits />
+  <CategoryGrid />
+  <VarietySection />
+  <AboutSection />
+  <Gallery />
+  <LocationSection />
+  <ContactActions />
+  <FinalCta />
+</BaseLayout>

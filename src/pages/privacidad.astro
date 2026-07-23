@@ -1,0 +1,106 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business, addressLine } from '../data/business';
+---
+
+<LegalLayout
+  title={`Política de privacidad | ${business.name}`}
+  description="Política de privacidad y tratamiento de datos del sitio web de Frutos Secos, Alimentación y Bazar en Alicante."
+  heading="Política de privacidad"
+  updated="pendiente de completar"
+>
+  <h2>1. Responsable del tratamiento</h2>
+  <ul>
+    <li><strong>Responsable:</strong> <mark>[Nombre y apellidos o razón social]</mark></li>
+    <li><strong>NIF / CIF:</strong> <mark>[Pendiente de completar]</mark></li>
+    <li><strong>Domicilio:</strong> {addressLine}</li>
+    <li><strong>Teléfono:</strong> {business.phone.display}</li>
+    <li>
+      <strong>Correo de contacto:</strong>
+      {business.email ?? <mark>[Pendiente de completar]</mark>}
+    </li>
+  </ul>
+
+  <h2>2. Qué datos recogemos en esta web</h2>
+  <p>
+    Este sitio web es una página informativa. <strong>No incluye formularios de contacto, no
+    solicita registro de usuarios y no recoge datos personales de forma directa</strong> a
+    través de sus páginas.
+  </p>
+  <p>
+    Si decides ponerte en contacto por teléfono o por WhatsApp, tratamos únicamente los
+    datos que nos facilites en esa comunicación (por ejemplo, tu número de teléfono y el
+    contenido de tu consulta), con la finalidad de responderte.
+  </p>
+
+  <h2>3. Base jurídica y conservación</h2>
+  <p>
+    La base legal del tratamiento es tu consentimiento al iniciar la comunicación y el
+    interés legítimo en atender consultas comerciales. Los datos se conservan el tiempo
+    necesario para responder a la consulta y, posteriormente, durante los plazos legalmente
+    exigibles.
+  </p>
+
+  <h2>4. Destinatarios y servicios de terceros</h2>
+  <p>
+    No cedemos tus datos a terceros salvo obligación legal. Ten en cuenta que esta web
+    utiliza servicios externos con sus propias políticas de privacidad:
+  </p>
+  <ul>
+    <li>
+      <strong>Google Maps:</strong> el mapa incrustado y los enlaces de indicaciones se
+      cargan desde servidores de Google, que puede recoger datos de navegación conforme a su
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+        >política de privacidad</a
+      >. El mapa solo se carga cuando llegas a la sección de ubicación.
+    </li>
+    <li>
+      <strong>WhatsApp:</strong> al pulsar el botón de WhatsApp se abre la aplicación o el
+      sitio de WhatsApp, sujeto a las condiciones de
+      <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener"
+        >su propia política de privacidad</a
+      >.
+    </li>
+    <li>
+      <strong>Proveedor de alojamiento:</strong>
+      <mark>[Indicar el proveedor de hosting utilizado]</mark>, que puede registrar datos
+      técnicos de acceso.
+    </li>
+  </ul>
+
+  <h2>5. Cookies</h2>
+  <p>
+    Esta web <strong>no utiliza cookies propias de analítica, publicidad ni seguimiento</strong>.
+    El mapa incrustado de Google puede instalar cookies de terceros en tu navegador cuando se
+    carga. Puedes bloquearlas o eliminarlas desde la configuración de tu navegador.
+  </p>
+  <p>
+    <mark
+      >Si en el futuro se añade analítica o píxeles publicitarios, será necesario implantar
+      un banner de consentimiento y actualizar este apartado.</mark
+    >
+  </p>
+
+  <h2>6. Tus derechos</h2>
+  <p>
+    Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación
+    del tratamiento y portabilidad dirigiéndote al responsable en los datos de contacto del
+    apartado 1. También puedes presentar una reclamación ante la Agencia Española de
+    Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener"
+      >www.aepd.es</a
+    >) si consideras que el tratamiento no se ajusta a la normativa.
+  </p>
+
+  <h2>7. Seguridad</h2>
+  <p>
+    Aplicamos las medidas técnicas y organizativas razonables para proteger la información
+    frente a pérdidas, accesos no autorizados o usos indebidos.
+  </p>
+
+  <h2>8. Cambios en esta política</h2>
+  <p>
+    Esta política puede actualizarse para adaptarse a cambios normativos o a nuevos
+    servicios incorporados en la web. La fecha de la última revisión figura al inicio de esta
+    página.
+  </p>
+</LegalLayout>

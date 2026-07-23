@@ -1,0 +1,163 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '../data/images';
+import {
+  business,
+  addressLine,
+  directionsUrl,
+  googleMapsUrl,
+  mapEmbedUrl,
+  telUrl,
+  whatsappUrl,
+} from '../data/business';
+import Icon from './Icon.astro';
+
+const frontal = photos.fachada;
+const lateral = photos.fachadaLateral;
+---
+
+<section id="ubicacion" class="scroll-mt-24 bg-cream-100 py-16 sm:py-20">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="eyebrow">
+        <Icon name="pin" size={16} />
+        Ubicación
+      </p>
+      <h2 class="mt-3 text-3xl font-extrabold sm:text-4xl">Encuéntranos fácilmente</h2>
+      <p class="mt-3 text-lg leading-relaxed text-ink-500">
+        Consulta la ruta en Google Maps y reconoce la tienda por su fachada y su rótulo de
+        Frutos Secos, Alimentación y Bazar.
+      </p>
+    </div>
+
+    <div class="mt-9 grid gap-5 lg:grid-cols-2">
+      <!-- Fotos de la fachada -->
+      <div class="reveal grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+        <figure class="overflow-hidden rounded-2xl border border-cream-300 bg-white shadow-[var(--shadow-soft)]">
+          <Image
+            src={frontal.src}
+            alt={frontal.alt}
+            width={1100}
+            widths={[480, 760, 1100]}
+            sizes="(min-width: 1024px) 34rem, (min-width: 640px) 45vw, 92vw"
+            quality={74}
+            loading="lazy"
+            decoding="async"
+            class="w-full object-cover"
+            style={`aspect-ratio: 3 / 2; object-position: ${frontal.position}`}
+          />
+          <figcaption class="px-4 py-3 text-sm text-ink-500">
+            Fachada principal, con el rótulo rojo sobre el toldo.
+          </figcaption>
+        </figure>
+
+        <figure class="overflow-hidden rounded-2xl border border-cream-300 bg-white shadow-[var(--shadow-soft)]">
+          <Image
+            src={lateral.src}
+            alt={lateral.alt}
+            width={1100}
+            widths={[480, 760, 1100]}
+            sizes="(min-width: 1024px) 34rem, (min-width: 640px) 45vw, 92vw"
+            quality={74}
+            loading="lazy"
+            decoding="async"
+            class="w-full object-cover"
+            style={`aspect-ratio: 3 / 2; object-position: ${lateral.position}`}
+          />
+          <figcaption class="px-4 py-3 text-sm text-ink-500">
+            Vista desde la acera, según llegas por la calle.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Datos + mapa -->
+      <div class="reveal flex flex-col gap-5">
+        <div class="card p-6">
+          <h3 class="text-xl font-bold">Cómo llegar</h3>
+
+          <address class="mt-4 not-italic">
+            <p class="flex items-start gap-3 text-[1.02rem] text-ink-800">
+              <span class="mt-0.5 shrink-0 text-brand-600" aria-hidden="true">
+                <Icon name="pin" size={20} />
+              </span>
+              <span class="font-semibold">{addressLine}</span>
+            </p>
+            <p class="mt-3 flex items-start gap-3 text-[1.02rem] text-ink-800">
+              <span class="mt-0.5 shrink-0 text-brand-600" aria-hidden="true">
+                <Icon name="clock" size={20} />
+              </span>
+              <span>{business.openingHoursFallback}</span>
+            </p>
+          </address>
+
+          <div class="mt-6 grid gap-3">
+            <a href={directionsUrl} target="_blank" rel="noopener" class="btn btn-primary w-full">
+              <Icon name="route" size={20} />
+              <span>Abrir en Google Maps</span>
+            </a>
+            <a href={telUrl} class="btn btn-secondary w-full">
+              <Icon name="phone" size={20} class="text-brand-600" />
+              <span>Llamar al {business.phone.display}</span>
+            </a>
+            <a href={whatsappUrl} target="_blank" rel="noopener" class="btn btn-whatsapp w-full">
+              <Icon name="whatsapp" size={20} />
+              <span>Escribir por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- El iframe solo se inserta al acercarse a la sección -->
+        <div
+          id="mapa"
+          data-map-src={mapEmbedUrl}
+          class="relative min-h-[17rem] flex-1 overflow-hidden rounded-2xl border border-cream-300 bg-cream-200"
+        >
+          <noscript>
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener"
+              class="flex h-full min-h-[16rem] items-center justify-center p-6 text-center font-semibold text-brand-700 underline"
+            >
+              Ver la ubicación en Google Maps
+            </a>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Carga diferida del mapa: no cuesta nada hasta que el usuario se acerca.
+  const container = document.getElementById('mapa');
+  const src = container?.dataset.mapSrc;
+
+  if (container && src) {
+    const inject = () => {
+      if (container.querySelector('iframe')) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Mapa con la ubicación de la tienda en Alicante';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.className = 'absolute inset-0 h-full w-full border-0';
+      container.appendChild(iframe);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            inject();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '300px' },
+      );
+      observer.observe(container);
+    } else {
+      inject();
+    }
+  }
+</script>

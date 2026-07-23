@@ -1,0 +1,115 @@
+---
+import { business, addressLine, SITE_URL } from '../data/business';
+import { categoryNames } from '../data/categories';
+import { withBase, BASE_PREFIX } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Ruta relativa, p. ej. "/aviso-legal". Por defecto, la ruta actual. */
+  path?: string;
+  /** El JSON-LD de LocalBusiness solo debe emitirse en la portada. */
+  includeLocalBusiness?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  includeLocalBusiness = false,
+  noindex = false,
+} = Astro.props;
+
+// Origen del sitio (sin barra final), p. ej. "https://frutossecos.pages.dev".
+const origin = Astro.site?.href.replace(/\/$/, '') ?? SITE_URL;
+// Raíz pública real: en Cloudflare Pages coincide con el origen.
+const siteRoot = `${origin}${BASE_PREFIX}`;
+
+const canonical = new URL(path, origin + '/').href.replace(/\/$/, '') || siteRoot;
+const ogImage = new URL(withBase('/og-image.jpg'), origin + '/').href;
+
+/**
+ * JSON-LD con datos EXCLUSIVAMENTE reales.
+ * No se declaran horarios, coordenadas, valoraciones, precios ni redes
+ * sociales hasta que estén confirmados en src/data/business.ts.
+ */
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ConvenienceStore',
+  '@id': `${siteRoot}/#tienda`,
+  name: business.name,
+  alternateName: business.seoName,
+  description,
+  url: siteRoot,
+  telephone: business.phone.link,
+  image: ogImage,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    postalCode: business.address.postalCode,
+    addressLocality: business.address.city,
+    addressRegion: business.address.region,
+    addressCountry: business.address.countryCode,
+  },
+  areaServed: {
+    '@type': 'City',
+    name: business.address.city,
+  },
+  knowsAbout: categoryNames,
+  ...(business.email ? { email: business.email } : {}),
+  ...(business.googleBusinessUrl ? { hasMap: business.googleBusinessUrl } : {}),
+  ...(business.socialProfiles.length
+    ? { sameAs: business.socialProfiles.map((p) => p.url) }
+    : {}),
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+
+<meta name="theme-color" content="#c0202a" />
+<meta name="author" content={business.name} />
+<meta name="geo.region" content="ES-VC" />
+<meta name="geo.placename" content={`${business.address.city}, ${addressLine}`} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={business.name} />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta
+  property="og:image:alt"
+  content="Fachada de Frutos Secos, Alimentación y Bazar en Alicante"
+/>
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Iconos -->
+<link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+<link rel="alternate icon" href={withBase("/favicon.ico")} sizes="32x32" />
+<link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+<link rel="manifest" href={withBase("/site.webmanifest")} />
+
+{
+  includeLocalBusiness && (
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(localBusinessSchema)}
+    />
+  )
+}

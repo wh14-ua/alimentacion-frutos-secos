@@ -1,0 +1,55 @@
+---
+import { whatsappUrl, telUrl, directionsUrl, business } from '../data/business';
+import Icon from './Icon.astro';
+
+const actions = [
+  {
+    href: whatsappUrl,
+    icon: 'whatsapp' as const,
+    label: 'WhatsApp',
+    sr: 'Escribir por WhatsApp',
+    external: true,
+  },
+  {
+    href: telUrl,
+    icon: 'phone' as const,
+    label: 'Llamar',
+    sr: `Llamar al ${business.phone.display}`,
+    external: false,
+  },
+  {
+    href: directionsUrl,
+    icon: 'route' as const,
+    label: 'Cómo llegar',
+    sr: 'Abrir indicaciones en Google Maps',
+    external: true,
+  },
+];
+---
+
+<nav
+  aria-label="Acciones rápidas de contacto"
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-cream-300 bg-cream-50/97 backdrop-blur md:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom, 0px);"
+>
+  <ul class="grid grid-cols-3">
+    {
+      actions.map((action) => (
+        <li>
+          <a
+            href={action.href}
+            target={action.external ? '_blank' : undefined}
+            rel={action.external ? 'noopener' : undefined}
+            class="flex min-h-[4.25rem] flex-col items-center justify-center gap-1 px-1 py-2 text-ink-800 transition-colors active:bg-cream-200"
+          >
+            <span class="text-brand-600" aria-hidden="true">
+              <Icon name={action.icon} size={23} />
+            </span>
+            <span class="text-[0.78rem] font-semibold leading-none">{action.label}</span>
+            <span class="sr-only">{action.sr}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

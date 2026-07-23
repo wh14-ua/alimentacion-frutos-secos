@@ -1,0 +1,28 @@
+---
+/**
+ * Wordmark tipográfico: solo texto, sin símbolo inventado.
+ * En pantallas pequeñas se apila para no comer altura de cabecera.
+ */
+interface Props {
+  /** "light" para fondos oscuros (pie de página). */
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { tone = 'dark', class: className = '' } = Astro.props;
+
+const main = tone === 'light' ? 'text-white' : 'text-brand-600';
+const rest = tone === 'light' ? 'text-cream-200' : 'text-ink-800';
+const sep = tone === 'light' ? 'text-white/40' : 'text-amber-brand-500';
+---
+
+<span class={`flex flex-col leading-none ${className}`}>
+  <span class={`text-[1.02rem] font-extrabold uppercase tracking-[0.01em] sm:text-[1.15rem] ${main}`}>
+    Frutos Secos
+  </span>
+  <span
+    class={`mt-[0.2rem] flex items-center gap-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.13em] sm:text-[0.72rem] ${rest}`}
+  >
+    Alimentación <span class={sep} aria-hidden="true">·</span> Bazar
+  </span>
+</span>

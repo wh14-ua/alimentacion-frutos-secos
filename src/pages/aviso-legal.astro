@@ -1,0 +1,89 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business, addressLine, SITE_URL } from '../data/business';
+---
+
+<LegalLayout
+  title={`Aviso legal | ${business.name}`}
+  description="Aviso legal y condiciones de uso del sitio web de Frutos Secos, Alimentación y Bazar en Alicante."
+  heading="Aviso legal"
+  updated="pendiente de completar"
+>
+  <h2>1. Datos identificativos del titular</h2>
+  <p>
+    En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la
+    Información y de Comercio Electrónico (LSSI-CE), se facilitan los siguientes datos:
+  </p>
+  <ul>
+    <li><strong>Titular:</strong> <mark>[Nombre y apellidos o razón social]</mark></li>
+    <li><strong>NIF / CIF:</strong> <mark>[Pendiente de completar]</mark></li>
+    <li><strong>Nombre comercial:</strong> {business.name}</li>
+    <li><strong>Domicilio:</strong> {addressLine}</li>
+    <li><strong>Teléfono:</strong> {business.phone.display}</li>
+    <li>
+      <strong>Correo electrónico:</strong>
+      {business.email ?? <mark>[Pendiente de completar]</mark>}
+    </li>
+    <li><strong>Sitio web:</strong> {SITE_URL}</li>
+  </ul>
+
+  <h2>2. Objeto del sitio web</h2>
+  <p>
+    Este sitio web tiene una finalidad exclusivamente informativa: dar a conocer la
+    ubicación, las categorías de producto y las vías de contacto del establecimiento. No se
+    realizan ventas en línea, no se tramitan pedidos ni se procesan pagos a través de esta
+    web.
+  </p>
+
+  <h2>3. Condiciones de uso</h2>
+  <p>
+    El acceso a este sitio es gratuito y atribuye la condición de usuario. El usuario se
+    compromete a utilizar los contenidos de forma lícita, sin realizar actividades que
+    puedan dañar, inutilizar o sobrecargar el sitio, ni impedir su normal uso por parte de
+    terceros.
+  </p>
+  <p>
+    La información sobre productos y categorías es orientativa y puede variar en función de
+    la disponibilidad en tienda. Recomendamos confirmar la disponibilidad por teléfono o
+    WhatsApp antes de desplazarse.
+  </p>
+
+  <h2>4. Propiedad intelectual e industrial</h2>
+  <p>
+    Los textos, el diseño y las fotografías del establecimiento incluidos en este sitio son
+    titularidad de <mark>[Titular]</mark> o se utilizan con la autorización correspondiente.
+    Queda prohibida su reproducción, distribución o transformación sin autorización expresa.
+  </p>
+  <p>
+    Las marcas, logotipos y nombres comerciales de terceros que puedan aparecer en las
+    fotografías del interior del establecimiento pertenecen a sus respectivos titulares y su
+    presencia responde únicamente a la documentación gráfica de los productos disponibles en
+    la tienda, sin implicar vinculación, patrocinio ni recomendación por su parte.
+  </p>
+
+  <h2>5. Enlaces externos</h2>
+  <p>
+    Este sitio incluye enlaces a servicios de terceros como Google Maps y WhatsApp. El
+    titular no se responsabiliza de los contenidos ni de las políticas de privacidad de
+    dichos servicios, que se rigen por sus propias condiciones de uso.
+  </p>
+
+  <h2>6. Responsabilidad</h2>
+  <p>
+    El titular no garantiza la ausencia de interrupciones o errores en el acceso al sitio,
+    ni se responsabiliza de los daños que puedan derivarse de su uso. Se reserva el derecho
+    a modificar en cualquier momento los contenidos y la presente información legal.
+  </p>
+
+  <h2>7. Legislación aplicable</h2>
+  <p>
+    Las presentes condiciones se rigen por la legislación española. Para la resolución de
+    cualquier controversia serán competentes los juzgados y tribunales que correspondan
+    conforme a la normativa vigente.
+  </p>
+
+  <p>
+    Para más información puedes contactar en el teléfono {business.phone.display} o acudir a
+    la tienda en {addressLine}.
+  </p>
+</LegalLayout>

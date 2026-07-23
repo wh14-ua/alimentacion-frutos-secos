@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+const benefits: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'basket',
+    title: 'Gran variedad de productos',
+    text: 'Alimentación, snacks, dulces, bebidas y bazar en un mismo sitio.',
+  },
+  {
+    icon: 'drink',
+    title: 'Bebidas siempre frías',
+    text: 'Neveras a la vista con refrescos, agua y bebidas energéticas.',
+  },
+  {
+    icon: 'store',
+    title: 'Compra rápida y cercana',
+    text: 'Entras, coges lo que necesitas y sales sin colas interminables.',
+  },
+  {
+    icon: 'pin',
+    title: 'En Alicante, cerca de ti',
+    text: 'Calle Catedrático Góngora, a pie de calle y fácil de encontrar.',
+  },
+];
+---
+
+<section aria-label="Ventajas de la tienda" class="border-b border-cream-300 bg-white">
+  <div class="container-page py-10 sm:py-12">
+    <ul class="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        benefits.map((benefit) => (
+          <li class="reveal flex gap-3.5">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"
+              aria-hidden="true"
+            >
+              <Icon name={benefit.icon} size={22} />
+            </span>
+            <div>
+              <h2 class="text-[1.02rem] font-bold leading-snug text-ink-900">{benefit.title}</h2>
+              <p class="mt-1 text-[0.925rem] leading-relaxed text-ink-500">{benefit.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

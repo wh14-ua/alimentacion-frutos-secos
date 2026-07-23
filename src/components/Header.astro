@@ -1,0 +1,156 @@
+---
+import { mainNav, homeHref } from '../data/navigation';
+import { business, directionsUrl, addressLine, telUrl } from '../data/business';
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-cream-300/80 bg-cream-50/95 backdrop-blur supports-[backdrop-filter]:bg-cream-50/85"
+>
+  <div class="container-page flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+    <a
+      href={`${homeHref}#inicio`}
+      class="shrink-0 rounded-md py-1"
+      aria-label={`${business.name}, ir al inicio`}
+    >
+      <Wordmark />
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="block rounded-lg px-3 py-2 text-[0.95rem] font-medium text-ink-700 transition-colors hover:bg-cream-200 hover:text-ink-900"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={telUrl}
+        class="hidden items-center gap-2 rounded-lg px-3 py-2 text-[0.95rem] font-semibold text-ink-800 transition-colors hover:bg-cream-200 md:inline-flex lg:hidden xl:inline-flex"
+      >
+        <Icon name="phone" size={18} class="text-brand-600" />
+        <span>{business.phone.display}</span>
+      </a>
+
+      <a
+        href={directionsUrl}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-primary hidden !min-h-[2.75rem] !px-4 !py-2 text-[0.95rem] sm:inline-flex"
+      >
+        <Icon name="route" size={18} />
+        <span>Cómo llegar</span>
+      </a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-cream-300 bg-white text-ink-900 transition-colors hover:bg-cream-100 lg:hidden"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+      >
+        <span class="sr-only">Abrir menú de navegación</span>
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div
+    id="menu-movil"
+    hidden
+    class="border-t border-cream-300 bg-cream-50 lg:hidden"
+  >
+    <nav aria-label="Navegación móvil" class="container-page py-4">
+      <ul class="flex flex-col gap-1">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="menu-movil-enlace flex min-h-[3rem] items-center rounded-lg px-3 text-base font-medium text-ink-800 transition-colors hover:bg-cream-200"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-4 grid gap-2 border-t border-cream-300 pt-4">
+        <a
+          href={directionsUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary menu-movil-enlace w-full"
+        >
+          <Icon name="route" size={20} />
+          <span>Cómo llegar</span>
+        </a>
+        <a href={telUrl} class="btn btn-secondary menu-movil-enlace w-full">
+          <Icon name="phone" size={20} class="text-brand-600" />
+          <span>Llamar al {business.phone.display}</span>
+        </a>
+        <p class="flex items-start gap-2 px-1 pt-1 text-sm text-ink-500">
+          <Icon name="pin" size={16} class="mt-0.5 shrink-0 text-brand-600" />
+          <span>{addressLine}</span>
+        </p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('menu-movil');
+
+  if (toggle && menu) {
+    const openLabel = 'Abrir menú de navegación';
+    const closeLabel = 'Cerrar menú de navegación';
+    const srLabel = toggle.querySelector('.sr-only');
+    const icon = toggle.querySelector('svg');
+    const menuPath = 'M4 7h16M4 12h16M4 17h16';
+    const closePath = 'M6 6l12 12M18 6L6 18';
+
+    const setState = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      if (srLabel) srLabel.textContent = open ? closeLabel : openLabel;
+      icon?.querySelector('path')?.setAttribute('d', open ? closePath : menuPath);
+    };
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.addEventListener('click', () => setState(!isOpen()));
+
+    // Cerrar al elegir un destino
+    menu.querySelectorAll('.menu-movil-enlace').forEach((link) => {
+      link.addEventListener('click', () => setState(false));
+    });
+
+    // Escape cierra y devuelve el foco al botón
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        setState(false);
+        (toggle as HTMLButtonElement).focus();
+      }
+    });
+
+    // Al pasar a escritorio, el menú móvil deja de tener sentido
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    desktop.addEventListener('change', (event) => {
+      if (event.matches && isOpen()) setState(false);
+    });
+  }
+</script>

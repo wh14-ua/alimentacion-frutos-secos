@@ -1,0 +1,26 @@
+{
+  "name": "frutos-secos-alimentacion-bazar",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web local de Frutos Secos · Alimentación · Bazar (Alicante)",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "astro preview --host",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.7.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^5.16.2",
+    "sharp": "^0.34.4",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.3"
+  }
+}

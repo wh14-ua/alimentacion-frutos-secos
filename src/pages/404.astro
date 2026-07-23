@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { business, telUrl, directionsUrl } from '../data/business';
+---
+
+<BaseLayout
+  title={`Página no encontrada | ${business.name}`}
+  description="La página que buscas no existe. Vuelve al inicio para ver las categorías, la ubicación y el contacto de la tienda."
+  noindex
+>
+  <section class="bg-cream-100 py-20 sm:py-28">
+    <div class="container-page max-w-xl text-center">
+      <p class="eyebrow justify-center">Error 404</p>
+      <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Esta página no existe</h1>
+      <p class="mt-3 text-lg leading-relaxed text-ink-500">
+        Puede que el enlace esté mal escrito o que la página se haya movido. Vuelve al inicio
+        para ver las categorías, la ubicación y el contacto de la tienda.
+      </p>
+
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn btn-primary">
+          <Icon name="store" size={20} />
+          <span>Volver al inicio</span>
+        </a>
+        <a href={telUrl} class="btn btn-secondary">
+          <Icon name="phone" size={20} class="text-brand-600" />
+          <span>Llamar al {business.phone.display}</span>
+        </a>
+        <a href={directionsUrl} target="_blank" rel="noopener" class="btn btn-secondary">
+          <Icon name="route" size={20} class="text-brand-600" />
+          <span>Cómo llegar</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
