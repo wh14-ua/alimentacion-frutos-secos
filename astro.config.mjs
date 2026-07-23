@@ -4,18 +4,20 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
- * URL pública del sitio.
- * En Cloudflare Pages puedes sobrescribirla sin tocar el código creando la
- * variable de entorno SITE_URL en el panel del proyecto
- * (Settings → Environment variables), p. ej. https://tudominio.es
+ * Dominio y subcarpeta desde los que se sirve la web.
+ *
+ * Los valores por defecto coinciden a propósito con los del despliegue
+ * (.github/workflows/deploy.yml): así un `npm run build` local genera
+ * EXACTAMENTE lo mismo que publica GitHub Actions, y cualquier fallo de rutas
+ * se ve antes de subir nada.
+ *
+ * Para publicar en otro sitio, pasa las variables al compilar:
+ *   SITE_URL=https://tudominio.es BASE_PATH=/ npm run build
  */
-const SITE_URL = process.env.SITE_URL || 'https://frutossecosalicante.es';
+const SITE_URL = process.env.SITE_URL || 'https://wh14-ua.github.io';
 
-/**
- * Subcarpeta desde la que se sirve la web.
- * Cloudflare Pages sirve desde la raíz del dominio, así que se queda en "/".
- */
-const BASE_PATH = process.env.BASE_PATH || '/';
+/** "/" si la web cuelga de la raíz del dominio; "/mi-repo" en GitHub Pages. */
+const BASE_PATH = process.env.BASE_PATH || '/alimentacion-frutos-secos';
 
 // https://astro.build/config
 export default defineConfig({

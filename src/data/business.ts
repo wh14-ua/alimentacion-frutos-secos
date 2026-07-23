@@ -11,8 +11,12 @@
  * ---------------------------------------------------------------------------
  */
 
-/** URL pública del sitio. Cámbiala al dominio real antes de publicar. */
-export const SITE_URL = 'https://frutossecosalicante.es';
+/**
+ * Reserva por si `site` no estuviera definido en astro.config.mjs.
+ * El dominio real se controla desde allí (variable SITE_URL); no hace falta
+ * tocar esta constante.
+ */
+export const SITE_URL = 'https://wh14-ua.github.io';
 
 export interface Address {
   street: string;

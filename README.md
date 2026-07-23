@@ -148,68 +148,61 @@ ningún sitio (era muy parecida a otras), así que no falta nada por su ausencia
 ## 4. Publicar
 
 Es un sitio **100 % estático**: se compila a HTML, CSS e imágenes. No usa SSR,
-no lleva adaptador y **no necesita ningún servidor Node en producción**. Se
-sirve desde la raíz del dominio.
+no lleva adaptador y **no necesita ningún servidor Node en producción**.
 
-### Cloudflare Pages desde GitHub (recomendado)
+### GitHub Pages (configurado y automático)
 
-**1. Sube el proyecto a GitHub**
+La web se publica sola en:
 
-```bash
-git init
-git add .
-git commit -m "Primera versión de la web"
-git branch -M main
-git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
-git push -u origin main
+**https://wh14-ua.github.io/alimentacion-frutos-secos/**
+
+El flujo está en `.github/workflows/deploy.yml` y se ejecuta:
+
+- en cada `git push` a `main`;
+- a mano desde la pestaña **Actions → Desplegar en GitHub Pages → Run workflow**.
+
+GitHub Actions instala las dependencias, compila y publica `dist/`. **No hay
+que subir `dist/` al repositorio**: se genera en cada despliegue.
+
+#### Ajuste necesario una sola vez
+
+En **Settings → Pages → Build and deployment**, la opción *Source* debe estar
+en **GitHub Actions** (no en «Deploy from a branch»). Ese era el motivo de que
+Pages sirviera la raíz del repositorio en lugar de la web compilada.
+
+#### La subcarpeta
+
+Como el repositorio no se llama `wh14-ua.github.io`, la web no cuelga de la raíz
+del dominio sino de `/alimentacion-frutos-secos/`. El flujo pasa dos variables
+al compilar:
+
+```yaml
+SITE_URL: https://wh14-ua.github.io
+BASE_PATH: /alimentacion-frutos-secos
 ```
 
-**2. Conecta el repositorio en Cloudflare**
+`astro.config.mjs` las lee, y `src/lib/paths.ts` antepone el prefijo a todas las
+rutas internas (enlaces, imágenes, favicon, CSS, manifest, sitemap, canonical y
+Open Graph). Los mismos valores son los de por defecto, así que **`npm run build`
+en local genera exactamente lo mismo que publica GitHub Actions**.
 
-En el panel de Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**,
-autoriza GitHub y elige el repositorio.
+### Cambiar de dominio o de hosting
 
-**3. Configura la compilación**
+Compila indicando el destino:
 
-| Ajuste | Valor |
-|---|---|
-| Framework preset | `Astro` (o *None*, da igual) |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | *(vacío)* |
+```bash
+# Dominio propio, en la raíz
+SITE_URL=https://tudominio.es BASE_PATH=/ npm run build
+```
 
-**4. Variables de entorno** (Settings → Environment variables)
+- **Netlify / Vercel / Cloudflare Pages**: importar el repositorio; build
+  `npm run build`, salida `dist`. Definir `SITE_URL` y `BASE_PATH=/` como
+  variables de entorno del proyecto.
+- **Hosting clásico (FTP, cPanel…)**: compilar con `BASE_PATH=/` y subir **el
+  contenido** de `dist/` a `public_html`.
 
-| Variable | Valor | Para qué |
-|---|---|---|
-| `SITE_URL` | `https://tudominio.es` | Canonical, Open Graph, sitemap y JSON-LD |
-| `NODE_VERSION` | `22` | Solo si el build falla por versión de Node |
-
-`SITE_URL` es lo único importante: sin ella se usa el valor por defecto de
-`astro.config.mjs`. Ponla en cuanto sepas el dominio definitivo (puede ser el
-`.pages.dev` que te asigna Cloudflare) y vuelve a desplegar.
-
-**5. Save and Deploy**
-
-A partir de ahí, **cada `git push` a `main` publica sola la web**. Los cambios
-tardan un par de minutos.
-
-**6. Dominio propio** (opcional pero recomendable)
-
-En el proyecto de Pages: **Custom domains → Set up a domain**. Cloudflare
-gestiona el certificado HTTPS. Para una tienda local, un dominio propio
-(unos 10 €/año) posiciona mucho mejor que un `.pages.dev`. Recuerda actualizar
-`SITE_URL` después.
-
-> El archivo `public/_headers` ya configura la caché: las imágenes con hash en
-> el nombre se cachean un año y el HTML se revalida siempre, para que un cambio
-> se vea al instante.
-
-### Otras opciones
-
-- **Netlify / Vercel**: importar el repositorio; build `npm run build`, salida `dist`.
-- **Hosting clásico (FTP, cPanel…)**: `npm run build` y sube **el contenido** de
-  `dist/` a `public_html`. Nada más.
+> `public/_headers` solo lo usa Cloudflare Pages (caché de los assets). En
+> GitHub Pages es un archivo inerte; puedes borrarlo si no vas a usar Cloudflare.
 
 ---
 
@@ -218,7 +211,7 @@ gestiona el certificado HTTPS. Para una tienda local, un dominio propio
 | # | Pendiente | Dónde |
 |---|---|---|
 | 1 | **Horario real** de apertura | `src/data/business.ts` → `openingHours` |
-| 2 | **Dominio definitivo** | Variable `SITE_URL` en Cloudflare Pages (o `astro.config.mjs`) |
+| 2 | **Dominio propio** (opcional) | `SITE_URL` / `BASE_PATH` en `.github/workflows/deploy.yml` |
 | 3 | **Enlace de Google Business** y enlace de reseñas | `business.ts` |
 | 4 | **Correo electrónico** (opcional) | `business.ts` → `email` |
 | 5 | **Foto de «Hogar y menaje»** | ver apartado 3 |
@@ -265,12 +258,16 @@ src/
 │   ├── aviso-legal.astro
 │   ├── privacidad.astro
 │   ├── robots.txt.ts    ← robots.txt generado con el dominio real
+│   ├── site.webmanifest.ts ← manifest generado respetando BASE_PATH
 │   └── 404.astro
 ├── lib/paths.ts         ← rutas internas centralizadas
 └── styles/global.css    ← colores, tipografía y botones
 
+.github/workflows/
+└── deploy.yml           ← despliegue automático en GitHub Pages
+
 public/
-├── _headers             ← caché para Cloudflare Pages
+├── _headers             ← caché (solo Cloudflare; inerte en GitHub Pages)
 ├── og-image.jpg         ← imagen al compartir en redes
 └── favicon.*            ← iconos
 ```

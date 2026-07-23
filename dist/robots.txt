@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-
-# Las páginas legales llevan la etiqueta "noindex" en su propio HTML.
-# No se bloquean aquí a propósito: si se impidiera el rastreo, el buscador
-# nunca llegaría a leer esa etiqueta.
-
-Sitemap: https://frutossecosalicante.es/sitemap-index.xml

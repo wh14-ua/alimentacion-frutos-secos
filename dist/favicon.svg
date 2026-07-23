@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#c0202a"/>
-  <rect x="6" y="41" width="52" height="5" rx="2.5" fill="#f2b705"/>
-  <text x="32" y="36" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="700" fill="#fffdf9" letter-spacing="-1">FS</text>
-</svg>
